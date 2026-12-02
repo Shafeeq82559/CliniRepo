@@ -1,0 +1,13 @@
+[project]
+name = "clinic-booking"
+version = "1.0.0"
+description = "Appointment booking for a small multi-doctor clinic"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

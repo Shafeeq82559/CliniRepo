@@ -47,10 +47,10 @@ class PatientRepository:
 
     def add(self, name: str, email: str, phone: str) -> Patient:
         cur = self._conn.execute(
-            "INSERT INTO patients (name, email, phone) VALUES (?, ?, ?)", (name, email, phone)
+            "INSERT INTO patients (name, email, phone) VALUES (?, ?, ?)", (name, email.lower(), phone)
         )
         self._conn.commit()
-        return Patient(id=cur.lastrowid, name=name, email=email, phone=phone)
+        return Patient(id=cur.lastrowid, name=name, email=email.lower(), phone=phone)
 
     def get(self, patient_id: int) -> Patient:
         row = self._conn.execute(
@@ -62,7 +62,7 @@ class PatientRepository:
 
     def find_by_email(self, email: str) -> Patient | None:
         row = self._conn.execute(
-            "SELECT id, name, email, phone FROM patients WHERE email = ?", (email,)
+            "SELECT id, name, email, phone FROM patients WHERE email = ?", (email.lower(),)
         ).fetchone()
         return self._to_patient(row) if row else None
 
